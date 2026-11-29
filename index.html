@@ -642,6 +642,11 @@ estimate.className='admission-estimate';
 plan.append(planHeader,feeTitle);
 const revisedOarai=Date.now()>=Date.parse('2027-03-08T00:00:00+09:00');
 const admission={
+"群馬サファリパーク":{"rates":[["中学生以上",3200],["3歳～小学生",1600],["3歳未満",0]],"bands":[[0,1,2],[3,4,5],[6]],"note":"ガイド掲載の参考入園料。周遊バス別途。","url":"https://safari.co.jp/admission/"},
+"ムーミンバレーパーク":{"rates":[["大人",4300],["4歳～高校生",1300],["3歳以下",0]],"bands":[[0],[1,2,3,4],[5,6]],"note":"ガイド掲載の当日券参考料金。前売・特別料金は公式確認。","url":"https://metsa-hanno.com/Moominvalleypark/"},
+"東京ディズニーランド":{"rates":[["18歳以上",8900],["12～17歳",7400],["4～11歳",5300],["3歳以下",0]],"bands":[[0],[1,2],[3,4],[5,6]],"note":"ガイド掲載の最低料金の参考値。実際の来園日料金を入力してください。","url":"https://www.tokyodisneyresort.jp/ticket/"},
+"東京おもちゃ美術館":{"rates":[["中学生以上",1500],["子ども（6か月以上）",1100],["6か月未満",0]],"bands":[[0,1,2],[3,4,5,6],[]],"note":"ガイド掲載の当日参考料金。0～2歳欄には6か月未満も含まれるため人数を調整してください。","url":"https://www.art-play.or.jp/ttm/info/"},
+"東京ディズニーシー":{"rates":[["18歳以上",8900],["12～17歳",7400],["4～11歳",5300],["3歳以下",0]],"bands":[[0],[1,2],[3,4],[5,6]],"note":"ガイド掲載の最低料金の参考値。実際の来園日料金を入力してください。","url":"https://www.tokyodisneyresort.jp/ticket/"},
  "地下鉄博物館":{"rates":[["高校生以上",220],["4歳〜中学生",100],["3歳以下",0]],"bands":[[0,1],[2,3,4],[5,6]],"note":"通常入館料。割引は公式案内をご確認ください。","url":"https://chikahaku.jp/about/"},
  "カップヌードルミュージアム 横浜":{"rates":[["大学生以上",500],["高校生以下",0]],"bands":[[0],[1,2,3,4,5,6]],"note":"入館料の目安。体験や一部のアトラクションは別料金です。","url":"https://www.cupnoodles-museum.jp/ja/yokohama/guide/admission/"},
  "横浜・八景島シーパラダイス":{"rates":[["大人・高校生",3500],["小・中学生",2200],["4歳以上の未就学児",1200],["3歳以下",0]],"bands":[[0,1],[2,3],[4],[5,6]],"note":"水族館4施設のアクアリゾーツパスの通常料金。65歳以上は3,000円。乗り物付きのワンデーパスは別料金です。","url":"https://www.seaparadise.co.jp/price/"},
@@ -696,7 +701,7 @@ const transferPreview=document.createElement('p');
 transferPreview.setAttribute('aria-live','polite');
 const totalField=document.createElement('label');
 totalField.className='plan-travel-field';
-totalField.textContent='公式サイトで確認した全員分の入場料（円）';
+totalField.textContent='実際の全員分の入場料（円・割引や日付別料金で上書き・任意）';
 const totalInput=document.createElement('input');
 totalInput.type='number';totalInput.min='0';totalInput.max='999999999';totalInput.step='1';totalInput.inputMode='numeric';
 totalField.append(totalInput);
@@ -715,8 +720,10 @@ function updateEstimate(){
  let adults=0;
  let children=0;
  const countsValid=groups.every(({count})=>count.validity.valid);
+ if(!countsValid){syncPlanLinks();estimate.textContent='人数を正しく入力してください';return;}
  if(countsValid){
   const totalPeople=groups.reduce((sum,{count})=>sum+Number(count.value),0);
+  if(totalPeople===0){syncPlanLinks();estimate.textContent='参加人数を1人以上入力してください';return;}
   const usingSaved=savedParty&&groups.every(({count},i)=>Number(count.value)===defaultCounts[i]);
   adults=usingSaved?savedParty[0]:Number(groups[0].count.value);
   children=totalPeople-adults;
@@ -739,7 +746,7 @@ function updateEstimate(){
  planDirect.textContent='この内容でおでかけ準備';
  syncPlanLinks();
 }
-totalField.hidden=Boolean(admission||d.free);
+totalField.hidden=false;
 if(!totalField.hidden)totalInput.addEventListener('input',updateEstimate);
 fields.addEventListener('input',updateEstimate);updateEstimate();
 function rememberFacility(){
