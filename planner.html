@@ -164,6 +164,7 @@ textarea { resize: vertical; min-height: 100px; }
   <a id="facilityRoute" target="_blank" rel="noopener">行き方・所要時間 ↗</a>
   <a id="reviewAdmission" hidden>料金を見直す</a>
   <a id="facilityHotels" target="_blank" rel="noopener">近くの宿を探す ↗</a>
+  <a id="nearbyStayGuide" href="./spot-kandu.html#nearby-stay" hidden>近くの宿（PR）</a>
  </div>
  <details class="destination-tools" id="destinationTools">
   <summary>施設候補から選ぶ</summary>
@@ -378,6 +379,7 @@ function updateFacilityLinks(){
  $('facilityRoute').href='https://www.google.com/maps/dir/?'+routeParams;
  $('facilityHotels').href='https://www.google.com/maps/search/?'+new URLSearchParams({api:'1',query:query+' 周辺のホテル・旅館'});
  const spot=facility?.key||(facility?.pref&&facility?.area?[facility.pref,facility.area,name].join('|'):'');
+ $('nearbyStayGuide').hidden=spot!=='千葉県|千葉市|カンドゥー';
  const review=$('reviewAdmission');
  review.hidden=!spot;
  if(spot)review.href='./?'+new URLSearchParams({spot,review:'admission'});
