@@ -194,6 +194,7 @@ textarea { resize: vertical; min-height: 100px; }
  <h2 class="section-title">予算メモ</h2>
  <div class="grid">
   <div class="field"><label for="transport">交通費・駐車場（円）</label><input id="transport" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+  <details class="span-all" id="carCost"><summary>車の交通費を計算する</summary><p class="hint">地図で確認した片道距離と、車の燃費・ガソリン単価を入力すると往復の概算を計算できます。</p><div class="grid"><div class="field"><label for="carKm">片道距離（km）</label><input id="carKm" type="number" min="0" step="0.1" inputmode="decimal"></div><div class="field"><label for="carEfficiency">燃費（km/L）</label><input id="carEfficiency" type="number" min="0.1" step="0.1" inputmode="decimal"></div><div class="field"><label for="carFuel">ガソリン単価（円/L）</label><input id="carFuel" type="number" min="1" step="1" inputmode="numeric"></div><div class="field"><label for="carToll">往復高速料金（円）</label><input id="carToll" type="number" min="0" step="1" inputmode="numeric"></div><div class="field"><label for="carParking">駐車料金（円）</label><input id="carParking" type="number" min="0" step="1" inputmode="numeric"></div></div><p id="carEstimate" aria-live="polite"></p><button type="button" class="btn" id="applyCarCost" disabled>交通費に反映する</button></details>
   <div class="field"><label for="food">食事・飲み物（円）</label><input id="food" type="number" min="0" inputmode="numeric" placeholder="0"></div>
   <div class="field"><label for="play">入場料・遊び代（円）</label><input id="play" type="number" min="0" inputmode="numeric" placeholder="未入力"></div>
   <div class="field"><label for="other">その他（円）</label><input id="other" type="number" min="0" inputmode="numeric" placeholder="0"></div>
@@ -503,6 +504,12 @@ function setPeopleCounts(adults,children){
  }
  syncPeople();
 }
+const carIds=['carKm','carEfficiency','carFuel','carToll','carParking'];
+function carCost(){const f=carIds.map(id=>$(id));if(f.some(x=>!x.validity.valid||x.value===''))return null;const [km,eff,fuel,toll,parking]=f.map(x=>Number(x.value));if(eff<=0||fuel<=0)return null;const gas=Math.round(km*2/eff*fuel);const total=gas+toll+parking;return Number.isSafeInteger(total)&&total<=999999999?{gas,total}:null;}
+function refreshCarCost(){const c=carCost();$('applyCarCost').disabled=!c;$('carEstimate').textContent=c?'往復ガソリン代 約'+c.gas.toLocaleString('ja-JP')+'円 ／ 交通費合計 約'+c.total.toLocaleString('ja-JP')+'円':'全項目を入力してください（高速・駐車場が無料の場合は0円）。';}
+for(const id of carIds)$(id).addEventListener('input',()=>{refreshCarCost();try{localStorage.setItem('odekake-car-profile',JSON.stringify({eff:$('carEfficiency').value,fuel:$('carFuel').value}));}catch{}});
+try{const p=JSON.parse(localStorage.getItem('odekake-car-profile')||'null');if(p){$('carEfficiency').value=p.eff??'';$('carFuel').value=p.fuel??'';}}catch{}
+$('applyCarCost').addEventListener('click',()=>{const c=carCost();if(!c)return;$('transport').value=String(c.total);calc();persist();toast('交通費に反映しました');});refreshCarCost();
 load();
 const savedPeople=$("people").value.match(/^大人(\d+)人・子ども(\d+)人$/);
 if(savedPeople)setPeopleCounts(savedPeople[1],savedPeople[2]);
