@@ -769,7 +769,7 @@ plan.append(fields,estimate);
 const routeTitle=document.createElement('strong');routeTitle.textContent='移動時間';
 const routeHint=document.createElement('p');routeHint.textContent='前回の片道時間がある場合は自動入力されます。当日の所要時間はGoogleマップで確認し、必要に応じて修正できます。';
 const transit=driving.cloneNode(true);const transitRoute=new URL(route);transitRoute.searchParams.set('travelmode','transit');transit.href=transitRoute.href;transit.textContent='公共交通の所要時間';
-const hotels=maps.cloneNode(true);const hotelQuery=new URL('https://www.google.com/maps/search/');hotelQuery.search=new URLSearchParams({api:'1',query:[d.name,d.area,d.pref,'近くのホテル'].join(' ')}).toString();hotels.href=hotelQuery.href;hotels.textContent='近くのホテルを探す';
+const hotels=maps.cloneNode(true);const hotelQuery=new URL('https://www.google.com/maps/search/');hotelQuery.search=new URLSearchParams({api:'1',query:[d.name,d.area,d.pref,'近くのホテル'].join(' ')}).toString();hotels.href=hotelQuery.href;hotels.textContent='近くのホテルを探す';const lodging=maps.cloneNode(true);lodging.href='https://travel.rakuten.co.jp/';lodging.textContent='楽天トラベルで宿泊先を探す';lodging.target='_blank';lodging.rel='noopener noreferrer';
 const modeField=document.createElement('label');
 modeField.className='plan-travel-field';modeField.textContent='移動手段';
 const travelMode=document.createElement('select');
@@ -871,7 +871,7 @@ if(reviewDraft?.key===spotKey(d)){
   estimate.before(savedBudget);
  }
 }
-plan.append(routeTitle,routeHint,driving,transit,modeField,travelField,reuseTravel,transportField,hotels,transferPreview,planDirect);
+plan.append(routeTitle,routeHint,driving,transit,modeField,travelField,reuseTravel,transportField,hotels,lodging,transferPreview,planDirect);
 const moreActions=document.createElement('details');
 moreActions.className='spot-more-actions';
 const moreSummary=document.createElement('summary');
