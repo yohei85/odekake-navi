@@ -11,7 +11,7 @@ const facilities = new Set([
   "よこはま動物園ズーラシア"
 ]);
 const guidePaths = new Set(["/spot-railway-museum.html","/spot-tobu-zoo.html","/spot-sunshine-aquarium.html","/spot-disneyland.html","/spot-seibuen.html","/spot-yomiuriland.html","/spot-kamogawa.html","/spot-sumida.html","/spot-puroland.html","/spot-kidzania.html","/spot-anpanman-yokohama.html","/spot-king-queen.html","/spot-spametsa.html","/spot-ueno.html","/spot-kasai.html","/spot-enoshima.html","/spot-oarai.html","/spot-seaparadise.html","/spot-zoorasia.html","/spot-nasu.html","/spot-safari.html","/spot-asobono.html","/spot-lego.html","/spot-kandu.html","/spot-toy-museum.html","/spot-science.html","/spot-motherfarm.html","/spot-doitsumura.html","/spot-moomin.html","/spot-disneysea.html"]);
-const partners = new Set(['official','maps','rakuten','jalan']);
+const partners = new Set(['official','maps','rakuten','jalan','rakuten-hotel']);
 const surfaces = new Set(['card', 'guide']);
 
 export default {
