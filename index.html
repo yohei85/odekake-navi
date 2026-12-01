@@ -606,10 +606,11 @@ if(visitInfo){
 }
 const guidePages={"鉄道博物館":"spot-railway-museum.html","東武動物公園":"spot-tobu-zoo.html","サンシャイン水族館":"spot-sunshine-aquarium.html","東京ディズニーランド":"spot-disneyland.html","西武園ゆうえんち":"spot-seibuen.html","よみうりランド":"spot-yomiuriland.html","鴨川シーワールド":"spot-kamogawa.html","すみだ水族館":"spot-sumida.html","サンリオピューロランド":"spot-puroland.html","キッザニア東京":"spot-kidzania.html","横浜アンパンマンこどもミュージアム":"spot-anpanman-yokohama.html","温泉バルコニー キング＆クイーン":"spot-king-queen.html","スパメッツァおおたか 竜泉寺の湯":"spot-spametsa.html","上野動物園":"spot-ueno.html","葛西臨海水族園":"spot-kasai.html","新江ノ島水族館":"spot-enoshima.html","アクアワールド茨城県大洗水族館":"spot-oarai.html","横浜・八景島シーパラダイス":"spot-seaparadise.html","よこはま動物園ズーラシア":"spot-zoorasia.html","那須どうぶつ王国":"spot-nasu.html","群馬サファリパーク":"spot-safari.html","ASOBono!（アソボーノ）":"spot-asobono.html","レゴランド・ディスカバリー・センター東京":"spot-lego.html","カンドゥー":"spot-kandu.html","東京おもちゃ美術館":"spot-toy-museum.html","国立科学博物館 上野本館":"spot-science.html","マザー牧場":"spot-motherfarm.html","東京ドイツ村":"spot-doitsumura.html","ムーミンバレーパーク":"spot-moomin.html","東京ディズニーシー":"spot-disneysea.html"};
 if(Object.hasOwn(guidePages,d.name)){const guide=document.createElement('a');guide.className='ticket-link';guide.href='./'+guidePages[d.name];guide.textContent='子連れおでかけガイドを見る';content.append(guide);}
-if (Object.hasOwn(guidePages, d.name)) {
+const lodgingGuideUrl = Object.hasOwn(guidePages, d.name) ? './' + guidePages[d.name] + '#nearby-stay' : '';
+if (lodgingGuideUrl) {
   const lodgingGuide = document.createElement('a');
   lodgingGuide.className = 'ticket-link';
-  lodgingGuide.href = './' + guidePages[d.name] + '#nearby-stay';
+  lodgingGuide.href = lodgingGuideUrl;
   lodgingGuide.textContent = '近くの宿（PR）｜楽天トラベル';
   content.append(lodgingGuide);
 }
@@ -785,7 +786,7 @@ plan.append(fields,estimate);
 const routeTitle=document.createElement('strong');routeTitle.textContent='移動時間';
 const routeHint=document.createElement('p');routeHint.textContent='前回の片道時間がある場合は自動入力されます。当日の所要時間はGoogleマップで確認し、必要に応じて修正できます。';
 const transit=driving.cloneNode(true);const transitRoute=new URL(route);transitRoute.searchParams.set('travelmode','transit');transit.href=transitRoute.href;transit.textContent='公共交通の所要時間';
-const hotels=maps.cloneNode(true);const hotelQuery=new URL('https://www.google.com/maps/search/');hotelQuery.search=new URLSearchParams({api:'1',query:[d.name,d.area,d.pref,'近くのホテル'].join(' ')}).toString();hotels.href=hotelQuery.href;hotels.textContent='近くのホテルを探す';const lodging=maps.cloneNode(true);lodging.href='https://travel.rakuten.co.jp/';lodging.textContent='楽天トラベルで宿泊先を探す';lodging.target='_blank';lodging.rel='noopener noreferrer';
+const hotels=maps.cloneNode(true);const hotelQuery=new URL('https://www.google.com/maps/search/');hotelQuery.search=new URLSearchParams({api:'1',query:[d.name,d.area,d.pref,'近くのホテル'].join(' ')}).toString();hotels.href=hotelQuery.href;hotels.textContent='近くのホテルを探す';const lodging=maps.cloneNode(true);lodging.href=lodgingGuideUrl || 'https://travel.rakuten.co.jp/';lodging.textContent=lodgingGuideUrl ? '近くの宿（PR）｜楽天トラベル' : '楽天トラベルで宿泊先を探す';lodging.target=lodgingGuideUrl ? '_self' : '_blank';lodging.rel='noopener noreferrer';
 const modeField=document.createElement('label');
 modeField.className='plan-travel-field';modeField.textContent='移動手段';
 const travelMode=document.createElement('select');
