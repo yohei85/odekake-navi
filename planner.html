@@ -164,7 +164,7 @@ textarea { resize: vertical; min-height: 100px; }
   <a id="facilityRoute" target="_blank" rel="noopener">行き方・所要時間 ↗</a>
   <a id="reviewAdmission" hidden>料金を見直す</a>
   <a id="facilityHotels" target="_blank" rel="noopener">近くの宿を探す ↗</a>
-  <a id="nearbyStayGuide" href="./spot-kandu.html#nearby-stay" hidden>近くの宿（PR）｜楽天トラベル</a>
+  <a id="nearbyStayGuide" hidden>近くの宿（PR）｜楽天トラベル</a>
  </div>
  <details class="destination-tools" id="destinationTools">
   <summary>施設候補から選ぶ</summary>
@@ -355,6 +355,7 @@ function safeFacilityLink(value){
   return url.protocol==='https:'&&!url.username&&!url.password?url.href:'';
  }catch{return '';}
 }
+const lodgingGuidePages={"鉄道博物館":"spot-railway-museum.html","東武動物公園":"spot-tobu-zoo.html","サンシャイン水族館":"spot-sunshine-aquarium.html","東京ディズニーランド":"spot-disneyland.html","西武園ゆうえんち":"spot-seibuen.html","よみうりランド":"spot-yomiuriland.html","鴨川シーワールド":"spot-kamogawa.html","すみだ水族館":"spot-sumida.html","サンリオピューロランド":"spot-puroland.html","キッザニア東京":"spot-kidzania.html","横浜アンパンマンこどもミュージアム":"spot-anpanman-yokohama.html","温泉バルコニー キング＆クイーン":"spot-king-queen.html","スパメッツァおおたか 竜泉寺の湯":"spot-spametsa.html","上野動物園":"spot-ueno.html","葛西臨海水族園":"spot-kasai.html","新江ノ島水族館":"spot-enoshima.html","アクアワールド茨城県大洗水族館":"spot-oarai.html","横浜・八景島シーパラダイス":"spot-seaparadise.html","よこはま動物園ズーラシア":"spot-zoorasia.html","那須どうぶつ王国":"spot-nasu.html","群馬サファリパーク":"spot-safari.html","ASOBono!（アソボーノ）":"spot-asobono.html","レゴランド・ディスカバリー・センター東京":"spot-lego.html","カンドゥー":"spot-kandu.html","東京おもちゃ美術館":"spot-toy-museum.html","国立科学博物館 上野本館":"spot-science.html","マザー牧場":"spot-motherfarm.html","東京ドイツ村":"spot-doitsumura.html","ムーミンバレーパーク":"spot-moomin.html","東京ディズニーシー":"spot-disneysea.html"};
 function updateFacilityLinks(){
  const name=$('place').value.trim();
  const facility=(activeFacility?.name===name?activeFacility:null)||destinations.find(d=>d.name===name);
@@ -379,7 +380,11 @@ function updateFacilityLinks(){
  $('facilityRoute').href='https://www.google.com/maps/dir/?'+routeParams;
  $('facilityHotels').href='https://www.google.com/maps/search/?'+new URLSearchParams({api:'1',query:query+' 周辺のホテル・旅館'});
  const spot=facility?.key||(facility?.pref&&facility?.area?[facility.pref,facility.area,name].join('|'):'');
- $('nearbyStayGuide').hidden=spot!=='千葉県|千葉市|カンドゥー';
+ const lodgingGuide=$('nearbyStayGuide');
+ const lodgingPage=Object.hasOwn(lodgingGuidePages,name)?lodgingGuidePages[name]:'';
+ lodgingGuide.hidden=!lodgingPage;
+ if(lodgingPage)lodgingGuide.href='./'+lodgingPage+'#nearby-stay';
+ else lodgingGuide.removeAttribute('href');
  const review=$('reviewAdmission');
  review.hidden=!spot;
  if(spot)review.href='./?'+new URLSearchParams({spot,review:'admission'});
