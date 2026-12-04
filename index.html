@@ -787,6 +787,20 @@ if(ticketUrl){
  ticket.textContent='公式の料金・チケット';
  content.append(ticket);
 }
+// General affiliate link, not a facility-specific reservation.
+if(!d.free && d.kind.some(k=>['遊園地','水族館','動物・ふれあい','屋内遊び場','温泉・スーパー銭湯','道の駅・体験','自然・牧場'].includes(k))){
+ const activity=document.createElement('a');
+ activity.className='ticket-link';
+ activity.href='//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3791230&pid=892766343';
+ activity.rel='nofollow sponsored';
+ const pixel=document.createElement('img');
+ pixel.src='//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3791230&pid=892766343';
+ pixel.height=1;pixel.width=1;pixel.alt='';pixel.setAttribute('border','0');
+ activity.append(pixel,document.createTextNode('アソビューでチケット・体験を探す（PR）'));
+ const note=document.createElement('small');
+ note.textContent='アソビューの共通リンクです。この施設の予約・取扱いを保証するものではありません。';
+ content.append(activity,note);
+}
 const prepare=document.createElement('a');
 prepare.className='prepare-link';
 prepare.href='./planner.html?'+new URLSearchParams({place:d.name,kind:d.kind.includes('温泉・スーパー銭湯')?'温泉':''});
