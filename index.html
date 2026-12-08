@@ -639,7 +639,7 @@ const searchSynonyms={
  "銭湯":["スーパー銭湯"]
 };
 function matchesDestination(d,tokens){
- const fields=[d.name,d.pref,d.area,...d.kind,...(d.aliases||[]),d.desc].map(field=>normalizeSearch(field).replace(/\s+/g,""));
+ const fields=[d.name,d.pref,d.area,...d.kind,...(d.aliases||[]),d.desc,...(prefs.includes(d.pref)?['関東']:[])].map(field=>normalizeSearch(field).replace(/\s+/g,""));
  return tokens.every(token=>[token,...(searchSynonyms[token]||[]).map(normalizeSearch)].some(term=>fields.some(field=>field.includes(term))));
 }
 const facilityCoordinates=new Map(Object.entries({
