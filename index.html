@@ -1180,8 +1180,8 @@ $('resetFilters').onclick=()=>{
  $('gpsStatus').textContent='📍 現在地：未取得';
  document.querySelectorAll('.cat').forEach(button=>button.classList.toggle('active',button.dataset.kind==='all'));
  const url=new URL(location.href);
- if(url.searchParams.has('spot')){
-  url.searchParams.delete('spot');
+ if(['spot','category','review'].some(key=>url.searchParams.has(key))){
+  for(const key of ['spot','category','review'])url.searchParams.delete(key);
   history.replaceState(history.state,'',url.href);
  }
  render();
