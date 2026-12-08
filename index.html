@@ -1274,7 +1274,7 @@ if(incomingDestination&&incomingParams.get('review')==='admission'){
 if(incomingDestination)$('keyword').value=incomingDestination.name;
 const categoryKinds=new Map([['onsen','温泉'],['indoor','屋内'],['amusement','遊園地'],['zoo','動物'],['aquarium','水族館'],['park','公園']]);
 const incomingKind=categoryKinds.get(new URLSearchParams(location.search).get('category'));
-const incomingCategory=document.querySelector('.cat[data-kind="'+incomingKind+'"]');
+const incomingCategory=incomingKind ? Array.from(document.querySelectorAll('#cats .cat')).find(button=>button.dataset.kind===incomingKind) : null;
 if(!incomingDestination && incomingCategory){
  incomingCategory.click();
 }else{
