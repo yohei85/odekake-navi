@@ -1214,6 +1214,7 @@ partyForm.addEventListener('submit',event=>{
  event.preventDefault();
  const counts=partyInputs.map(input=>Number(input.value));
  const status=$('partyStatus');
+ if(!counts.every(n=>Number.isInteger(n)&&n>=0&&n<=14)){status.textContent='各年齢区分の人数は0〜14人の整数で入力してください。';return;}
  if(!counts.some(Boolean)){status.textContent='参加する人数を1人以上入力してください。';return;}
  savedParty=counts;
  try{
