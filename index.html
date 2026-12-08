@@ -9,7 +9,9 @@ gtag('config', 'G-3BVXB7NL96');
 document.addEventListener('click', function(event) {
   const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
   if (!link || !event.isTrusted) return;
-  const url = new URL(link.href, location.href);
+  let url;
+  try { url = new URL(link.href, location.href); } catch { return; }
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return;
   let partner = '';
   if (url.hostname === 'ck.jp.ap.valuecommerce.com') {
     const pid = url.searchParams.get('pid');
