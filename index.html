@@ -666,7 +666,7 @@ let suggested=false;
 if(!favoritesOnly&&!exactCount&&!shared){
  const eventTerms=tokens.filter(t=>/イルミ|クリスマス|ライトアップ|夜景/.test(t));
  const pool=destinations.filter(d=>(eventTerms.length?eventTerms.every(t=>matchesDestination(d,[t])):!d.event)&&prefs.includes(d.pref)&&(pref==='all'||d.pref===pref)&&(!$('freeOnly').checked||d.free)&&(!$('preschoolOnly').checked||d.preschool)&&(!rain||d.kind.some(k=>k.includes('屋内')||k.includes('水族館')||k.includes('温泉'))));
- const ranked=pool.map(d=>({d,score:(kind!=='all'&&d.kind.some(k=>k.includes(kind))?4:0)+(municipality&&normalizeSearch(d.area).replace(/\s+/g,"").includes(municipality)?3:0)+tokens.filter(t=>matchesDestination(d,[t])).length*2})).filter(x=>x.score>0).sort((x,y)=>y.score-x.score);
+ const ranked=pool.map(d=>({d,score:(kind!=='all'&&d.kind.some(k=>k.includes(kind))&&(kind!=='屋内'||d.kind.includes('屋内遊び場')&&!d.kind.includes('水族館'))?4:0)+(municipality&&normalizeSearch(d.area).replace(/\s+/g,"").includes(municipality)?3:0)+tokens.filter(t=>matchesDestination(d,[t])).length*2})).filter(x=>x.score>0).sort((x,y)=>y.score-x.score);
  a=ranked.slice(0,3).map(x=>x.d);
  suggested=a.length>0;
 }
