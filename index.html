@@ -728,7 +728,7 @@ if(scene){
   photo.loading='lazy';
   photo.referrerPolicy='no-referrer';
   photo.onload=()=>{imageLabel.textContent='施設写真';photoCredit.hidden=false;};
-  photo.onerror=()=>photo.remove();
+  photo.onerror=()=>{photo.remove();imageLabel.textContent='イメージ画像';photoCredit.hidden=true;};
   photo.src=scene.photo;
   art.append(photo);
  }
