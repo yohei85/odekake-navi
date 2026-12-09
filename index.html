@@ -643,7 +643,7 @@ const searchSynonyms={
 };
 function matchesDestination(d,tokens){
  const fields=[d.name,d.pref,d.area,...d.kind,...(d.aliases||[]),d.desc,...(prefs.includes(d.pref)?['関東']:[])].map(field=>normalizeSearch(field).replace(/\s+/g,""));
- return tokens.every(token=>[token,...(searchSynonyms[token]||[]).map(normalizeSearch)].some(term=>fields.some(field=>field.includes(term))));
+ return tokens.every(token=>[token,...(Object.hasOwn(searchSynonyms,token)?searchSynonyms[token]:[]).map(normalizeSearch)].some(term=>fields.some(field=>field.includes(term))));
 }
 const facilityCoordinates=new Map(Object.entries({
  '鉄道博物館':[35.92123,139.61815],
