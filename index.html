@@ -628,6 +628,9 @@ function normalizeSearch(text){
  return text.normalize("NFKC").toLowerCase().replace(/[ぁ-ゖ]/g, letter=>String.fromCharCode(letter.charCodeAt(0)+0x60)).replace(/[・･]/g,"");
 }
 const searchSynonyms={
+ "ユウエンチ":["遊園地"],
+ "スイゾクカン":["水族館"],
+ "アミューズメント":["遊園地"],
  "ドウブツエン":["動物園","動物・ふれあい"],
  "コウエン":["公園"],
  "室内":["屋内"],
