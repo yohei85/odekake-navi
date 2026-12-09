@@ -719,7 +719,7 @@ if(scene){
   if(scene.caption)photoCredit.append(' '+scene.caption);
   const photo=document.createElement('img');
   photo.className='spot-photo';
-  photo.alt='';
+  photo.alt=d.name+'の施設写真';
   photo.loading='lazy';
   photo.referrerPolicy='no-referrer';
   photo.onload=()=>{imageLabel.textContent='施設写真';photoCredit.hidden=false;};
