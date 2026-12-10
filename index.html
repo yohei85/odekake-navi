@@ -642,7 +642,7 @@ const searchSynonyms={
  "銭湯":["スーパー銭湯"]
 };
 function matchesDestination(d,tokens){
- const fields=[d.name,d.pref,d.area,...d.kind,...(d.aliases||[]),d.desc,...(prefs.includes(d.pref)?['関東']:[]),...(d.preschool?['幼児向け']:[]),...((d.preschool||d.kind.some(k=>/遊園地|動物|水族館|屋内遊び場/.test(k)))?['子連れ','子供連れ','子ども連れ']:[]),...(d.free?['無料']:[])].map(field=>normalizeSearch(field).replace(/\s+/g,""));
+ const fields=[d.name,d.pref,d.area,...d.kind,...(d.aliases||[]),d.desc,...(prefs.includes(d.pref)?['関東','お出かけ','おでかけ','遊び場']:[]),...(d.preschool?['幼児向け']:[]),...((d.preschool||d.kind.some(k=>/遊園地|動物|水族館|屋内遊び場/.test(k)))?['子連れ','子供連れ','子ども連れ']:[]),...(d.free?['無料']:[])].map(field=>normalizeSearch(field).replace(/\s+/g,""));
  const compact=tokens.join("");
  if(tokens.length>1&&fields.some(field=>field.includes(compact)))return true;
  return tokens.every(token=>[token,...(Object.hasOwn(searchSynonyms,token)?searchSynonyms[token]:[]).map(normalizeSearch)].some(term=>fields.some(field=>field.includes(term.replace(/\s+/g,"")))));
