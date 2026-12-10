@@ -621,7 +621,7 @@ function updateLinks(){
  const category=document.querySelector('.cat.active .cat-label')?.textContent;
  $('morePlacesTitle').textContent=kind==='all'?'ほかのスポットも探す':category+'をもっと探す';
  const web=new URL('https://www.google.com/search');
- web.searchParams.set('q',searchTerm(false));
+ web.searchParams.set('q',searchTerm());
  $('webSearch').href=web.href;
 }
 function normalizeSearch(text){
