@@ -131,6 +131,8 @@ body { background:var(--shell); color:var(--ink-main); }
  <a href="./planner.html"><span class="nav-icon nav-plan" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 28 28" focusable="false"><path fill="#f5973b" d="M10 7V6a4 4 0 0 1 8 0v1h2a4 4 0 0 1 4 4v12a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V11a4 4 0 0 1 4-4zm2 0h4V6a2 2 0 0 0-4 0z"/><rect x="8" y="14" width="12" height="8" rx="2" fill="#fff3c5"/><path d="m11 18 2 2 4-4" fill="none" stroke="#9b4f06" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nav-label">準備</span></a>
 </nav><script>
 const destinations=[
+{"name":"大崎公園 子供動物園","pref":"埼玉県","area":"さいたま市緑区","kind":["動物・ふれあい"],"preschool":true,"desc":"中小動物を観察できる無料の動物園。団体でのふれあい利用は事前予約が必要。","official":"https://www.city.saitama.lg.jp/004/001/003/001/p002130.html","free":true},
+{"name":"渋川スカイランドパーク","pref":"群馬県","area":"渋川市","kind":["遊園地"],"preschool":true,"desc":"観覧車などの遊具がある遊園地。冬季は入園無料、乗り物は別料金。天候による臨時休園あり。","official":"https://www.skyland89.jp/guide/"},
 {"name":"夢見ヶ崎動物公園","pref":"神奈川県","area":"川崎市幸区","kind":["動物・ふれあい"],"preschool":true,"desc":"レッサーパンダやペンギンなどを観察できる市営動物園。","official":"https://www.city.kawasaki.jp/templates/faq/530/0000012260.html","free":true},
 {"name":"江戸川区自然動物園","pref":"東京都","area":"江戸川区","kind":["動物・ふれあい"],"preschool":true,"desc":"行船公園内にある入園無料の動物園。","official":"https://www.city.edogawa.tokyo.jp/e066/kuseijoho/gaiyo/shisetsuguide/bunya/koendobutsuen/shizen.html","free":true},
 {"name":"平塚市ふれあい動物園","pref":"神奈川県","area":"平塚市","kind":["動物・ふれあい"],"preschool":true,"desc":"総合公園内で小動物を観察できる無料の動物園。水鳥の展示は鳥インフルエンザ対策で休止中（2026年11月17日公式案内）。","official":"https://www.city.hiratsuka.kanagawa.jp/koen/page-c_00819.html","free":true},
@@ -505,6 +507,8 @@ const spaFees={
   "のだ温泉 ほのか": "https://yudokoro-honoka.jp/noda/fee/"
 };
 const facilityVisitInfo={
+"大崎公園 子供動物園":{"所在地":"埼玉県さいたま市緑区大崎3170-1","入園料":"無料","営業時間":"10:00〜16:00。月曜（祝日は翌日）、12/29〜1/1休園。","確認日":"2026年12月11日"},
+"渋川スカイランドパーク":{"所在地":"群馬県渋川市金井2843-3","入園料":"高校生以上500円、3歳以上300円、2歳以下無料。11〜2月は入園無料、1DAYパスは大人2100円、子ども1600円。","営業時間":"3〜10月と11月土日祝9:00〜17:00、その他の11〜2月10:00〜16:00。火曜（祝日は翌日）、12/31・1/1休園。臨時休園あり。","確認日":"2026年12月11日"},
 "夢見ヶ崎動物公園":{"所在地":"神奈川県川崎市幸区南加瀬1-2-1","入園料":"無料","営業時間":"9:00〜16:00、年中無休。","確認日":"2026年12月11日"},
 "江戸川区自然動物園":{"所在地":"東京都江戸川区北葛西3-2-1","入園料":"無料","営業時間":"平日10:00〜16:30、土日祝9:30から。11〜2月は16:00閉園。月曜休園（祝休日は翌日）、12/29〜1/1休園。","確認日":"2026年12月11日"},
 "平塚市ふれあい動物園":{"所在地":"神奈川県平塚市大原1-1","入園料":"無料。ポニー乗馬100円、乗り物50円（各1回）。","営業時間":"展示9:30〜17:00。月曜休園（祝日は最も近い平日）、12/28〜1/4休園。ふれあいは時間・人数制限あり。","確認日":"2026年12月11日"},
