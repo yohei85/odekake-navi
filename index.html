@@ -131,6 +131,7 @@ body { background:var(--shell); color:var(--ink-main); }
  <a href="./planner.html"><span class="nav-icon nav-plan" aria-hidden="true"><svg width="27" height="27" viewBox="0 0 28 28" focusable="false"><path fill="#f5973b" d="M10 7V6a4 4 0 0 1 8 0v1h2a4 4 0 0 1 4 4v12a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V11a4 4 0 0 1 4-4zm2 0h4V6a2 2 0 0 0-4 0z"/><rect x="8" y="14" width="12" height="8" rx="2" fill="#fff3c5"/><path d="m11 18 2 2 4-4" fill="none" stroke="#9b4f06" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nav-label">準備</span></a>
 </nav><script>
 const destinations=[
+{"name":"長井海の手公園 ソレイユの丘","pref":"神奈川県","area":"横須賀市","kind":["遊園地","動物・ふれあい"],"preschool":true,"desc":"観覧車やゴーカート、動物とのふれあいが楽しめる体験型施設。入園無料、遊具・体験は別料金。写真はイメージです。","official":"https://soleil-park.jp/information","aliases":["ソレイユの丘"]},
 {"name":"高宕山自然動物園","pref":"千葉県","area":"富津市","kind":["動物・ふれあい"],"preschool":true,"desc":"ニホンザルを観察できる動物園。現金払いのみ。写真はイメージです。","official":"https://www.city.futtsu.lg.jp/0000000348.html"},
 {"name":"屋上かまたえん","pref":"東京都","area":"大田区","kind":["遊園地"],"preschool":true,"desc":"蒲田駅直結の屋上遊園地。観覧車などの遊具は個別料金。写真はイメージです。","official":"https://www.tokyu-plaza.com/kamata/facility/detail/16"},
 {"name":"プリモふれあい動物広場","pref":"神奈川県","area":"相模原市南区","kind":["動物・ふれあい"],"preschool":true,"free":true,"desc":"相模原麻溝公園内のミニ動物園。入園無料、ポニー乗馬は有料。写真はイメージです。","official":"https://asamizo-animal-square.com/about/","aliases":["相模原麻溝公園ふれあい動物広場"]},
@@ -515,6 +516,7 @@ const spaFees={
   "のだ温泉 ほのか": "https://yudokoro-honoka.jp/noda/fee/"
 };
 const facilityVisitInfo={
+"長井海の手公園 ソレイユの丘":{"所在地":"神奈川県横須賀市長井4丁目地内","入園料":"無料。遊具・体験は別料金。普通車駐車料金は平日1,050円、土日祝1,200円。","営業時間":"3〜11月9:00〜18:00、12〜2月9:30〜17:00。原則年中無休、イベントや悪天候で変更あり。","確認日":"2026年12月12日"},
 "高宕山自然動物園":{"所在地":"千葉県富津市豊岡1779-1","入園料":"中学生以上300円、小学生100円。現金のみ。","営業時間":"9:00〜17:00。施設都合で臨時休業あり。","確認日":"2026年12月11日"},
 "屋上かまたえん":{"所在地":"東京都大田区西蒲田7-69-1","入園料":"観覧車1人300円。未就学児1人につき16歳以上の保護者1人無料（付き添い必須）。他の遊具は別料金。","営業時間":"10:00〜18:00、12月〜2月末は17:00まで。荒天時等は休止。","確認日":"2026年12月11日"},
 "プリモふれあい動物広場":{"所在地":"神奈川県相模原市南区麻溝台2317-1","入園料":"無料。ポニー乗馬は有料。","営業時間":"4〜9月9:30〜17:00、10〜3月9:30〜16:00。月曜休場（祝日は翌火曜）、12/30〜1/3休場。","確認日":"2026年12月11日"},
