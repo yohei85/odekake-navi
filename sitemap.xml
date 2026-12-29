@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://odekake-navi.sjzyvky96m.workers.dev/</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://odekake-navi.sjzyvky96m.workers.dev/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://odekake-navi.sjzyvky96m.workers.dev/guide-kanto</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://odekake-navi.sjzyvky96m.workers.dev/guide-kanto-indoor</loc></url>
+  <url><loc>https://odekake-navi.sjzyvky96m.workers.dev/guide-kanto-indoor</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://odekake-navi.sjzyvky96m.workers.dev/guide-kanto-onsen</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://odekake-navi.sjzyvky96m.workers.dev/guide-kanto-illumination</loc></url>
   <url><loc>https://odekake-navi.sjzyvky96m.workers.dev/guide-kanto-roadside-stations</loc><lastmod>2026-12-29</lastmod></url>
@@ -39,4 +39,5 @@
   <url><loc>https://odekake-navi.sjzyvky96m.workers.dev/guide-kanto-winter</loc></url>
   <url><loc>https://odekake-navi.sjzyvky96m.workers.dev/guide-saitama</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://odekake-navi.sjzyvky96m.workers.dev/guide-kasukabe</loc></url>
+  <url><loc>https://odekake-navi.sjzyvky96m.workers.dev/guide-tokyo</loc><lastmod>2026-12-29</lastmod></url>
 </urlset>
