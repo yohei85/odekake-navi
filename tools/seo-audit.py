@@ -97,6 +97,13 @@ def local_check():
     urls = urls_from_xml((ROOT / "sitemap.xml").read_text(encoding="utf-8"))
     docs = {}
     errors = robots_issues((ROOT / "robots.txt").read_text(encoding="utf-8"), urls)
+    try:
+        if (ROOT / "favicon.ico").read_bytes()[:4] != b"\x00\x00\x01\x00":
+            errors.append("Invalid favicon.ico file")
+    except OSError as exc:
+        errors.append(f"Missing favicon.ico: {exc}")
+    if "url('./assets/category${" in (ROOT / "index.html").read_text(encoding="utf-8"):
+        errors.append("Unresolved template URL in category background; use literal known asset URLs")
     for url in urls:
         path = urllib.parse.urlsplit(url).path
         file = ROOT / ("index.html" if path == "/" else path.lstrip("/") + ".html")
@@ -180,6 +187,18 @@ def live_check(expected):
                 print(f"Live sitemap: {len(actual)} URLs")
         except Exception as exc:
             errors.append(f"{path}: {type(exc).__name__}: {exc}")
+    for label, ua in AGENTS.items():
+        try:
+            icon_url = BASE + "/favicon.ico"
+            request = urllib.request.Request(icon_url, headers={"User-Agent": ua, "Accept": "*/*"})
+            opener = urllib.request.build_opener(SameOriginRedirect())
+            with opener.open(request, timeout=12) as response:
+                if response.status != 200 or response.geturl() != icon_url or response.read(4) != b"\x00\x00\x01\x00":
+                    errors.append(f"{label}: favicon.ico missing or not a valid ICO response")
+                else:
+                    print(f"OK {label} favicon.ico HTTP=200")
+        except Exception as exc:
+            errors.append(f"{label}: favicon.ico: {type(exc).__name__}: {exc}")
     jobs = [(url, label, ua) for label, ua in AGENTS.items() for url in expected]
     count_ok = {label: 0 for label in AGENTS}
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
