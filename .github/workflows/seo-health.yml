@@ -1,0 +1,28 @@
+name: SEO health
+on:
+  push:
+    branches: [main]
+    paths:
+      - '*.html'
+      - 'robots.txt'
+      - 'sitemap.xml'
+      - 'tools/seo-audit.py'
+      - '.github/workflows/seo-health.yml'
+  schedule:
+    - cron: '17 11 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: seo-health
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check canonical URLs, crawlable links, and live responses
+        run: python3 tools/seo-audit.py --live
